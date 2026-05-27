@@ -1,0 +1,57 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/debug",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-gcc.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_MAKE_PROGRAM": "C:/Users/27933/AppData/Local/stm32cube/bundles/ninja/1.13.2+st.1/bin/ninja.exe"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/release",
+      "toolchainFile": "${sourceDir}/cmake/arm-none-eabi-gcc.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_MAKE_PROGRAM": "C:/Users/27933/AppData/Local/stm32cube/bundles/ninja/1.13.2+st.1/bin/ninja.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "configurePreset": "debug",
+      "targets": [
+        "ov_watch_stm32f411retx.elf"
+      ]
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "targets": [
+        "ov_watch_stm32f411retx.elf"
+      ]
+    },
+    {
+      "name": "flash-openocd",
+      "configurePreset": "debug",
+      "targets": [
+        "flash-openocd"
+      ]
+    },
+    {
+      "name": "flash-stlink",
+      "configurePreset": "debug",
+      "targets": [
+        "flash-stlink"
+      ]
+    }
+  ]
+}

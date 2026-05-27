@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    
+    {
+      "name": "Cortex Debug: STM32F411RETx",
+      "cwd": "${workspaceFolder}",
+      "executable": "${workspaceFolder}/build/debug/ov_watch_stm32f411retx.elf",
+      "request": "launch",
+      "type": "cortex-debug",
+      "servertype": "openocd",
+      "device": "STM32F411RETx",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/stm32f4x.cfg"
+      ],
+      "runToEntryPoint": "main",
+      "preLaunchTask": "CMake: Build Debug"
+    }
+  ]
+}
+
